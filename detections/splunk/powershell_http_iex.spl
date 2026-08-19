@@ -1,0 +1,6 @@
+index=win_detection_lab
+source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+EventCode=1
+Image="*\\powershell.exe"
+CommandLine="*http*"
+CommandLine="*IEX*"

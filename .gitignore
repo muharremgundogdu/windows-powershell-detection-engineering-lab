@@ -1,0 +1,10 @@
+# Raw datasets are intentionally excluded from version control
+dataset/*.log
+
+# Local editor and OS artifacts
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp

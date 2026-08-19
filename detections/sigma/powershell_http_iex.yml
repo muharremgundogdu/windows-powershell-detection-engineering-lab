@@ -1,0 +1,26 @@
+title: PowerShell Remote Content Execution With IEX
+status: test
+description: Identifies Windows PowerShell process creation where the command line contains a remote HTTP reference and Invoke-Expression usage.
+author: Muharrem Gündoğdu
+date: 2026-08-19
+
+logsource:
+  category: process_creation
+  product: windows
+
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains|all:
+      - 'http'
+      - 'IEX'
+  condition: selection
+
+falsepositives:
+  - Legitimate administrative or automation activity using remote PowerShell content execution
+
+level: medium
+
+tags:
+  - attack.execution
+  - attack.t1059.001
